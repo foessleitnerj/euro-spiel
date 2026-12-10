@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Euro Spiel</title>
+<meta name="claude:search" content="Ein Lernspiel für Volksschulkinder rund um Euro und Cent, gestaltet wie ein bunter Marktstand mit rot-weißer Markise. Kinder erkennen Münzen und Scheine, legen Beträge mit antippbaren Münzen, geben Rückgeld beim Einkaufen und rechnen Cent in Euro um. Sterne, Stufen und Pokale belohnen richtige Antworten. Auch bekannt als Geld-Lernspiel, Rechenspiel oder Kaufladen-Spiel.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  Kinder, fröhlich, klar: ein Spiel, das man mit dem Daumen bedient
+   IDEA   ein Marktstand: rot-weiße Markise, Ladentisch, Geldtablett mit echten Münzgrößen
+   PICTURE die Münzen und Scheine selbst, groß und antippbar; Waren mit Preisschild
+   COLOUR sonniges Gelb als Grund, Kassenrot als Akzent, Türkis für richtig, dunkles Braun als Tinte
+   TYPE   Baloo 2 für Titel und Zahlen, Nunito für Text
+   LAYOUT Markise, Kopf mit Sternen, vier Spiel-Reiter, eine Spielkarte; Handy einspaltig, Tablet breiter */
+:root{color-scheme:light;--bg:#ffd95a;--card:#fffaf0;--ink:#2b1d0e;--red:#e5412d;--teal:#13897d;--soft:#fff0bf;--mute:#7a6440}
+html,body{height:100%}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.awn{height:26px;background:repeating-linear-gradient(90deg,var(--red) 0 40px,#fff 40px 80px);position:relative;padding-top:env(safe-area-inset-top)}
+.awn::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:radial-gradient(circle at 20px 0,var(--red) 19px,transparent 20px) 0 0/80px 18px repeat-x,radial-gradient(circle at 20px 0,#fff 19px,transparent 20px) 40px 0/80px 18px repeat-x}
+.app{max-width:880px;margin:0 auto;padding:26px max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font:800 clamp(30px,7vw,42px)/1.05 'Baloo 2',sans-serif;margin:0;letter-spacing:-.02em}
+.stats{display:flex;align-items:center;gap:8px;background:var(--card);border:3px solid var(--ink);border-radius:999px;padding:4px 14px 4px 8px;box-shadow:0 4px 0 var(--ink)}
+.stats b{font:800 24px/1 'Baloo 2',sans-serif;white-space:nowrap}
+.bar{width:64px;height:10px;border-radius:9px;background:var(--soft);border:2px solid var(--ink);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red)}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+nav button{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:8px 2px 6px;font-weight:800;font-size:14px;box-shadow:0 4px 0 var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px}
+nav button svg{width:30px;height:30px}
+nav button[aria-pressed=true]{background:var(--red);color:#fff}
+nav button:active,.opt:active,.tk:active,.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:24px;box-shadow:0 6px 0 var(--ink);padding:16px clamp(14px,3vw,28px) 22px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;color:var(--mute);font-size:15px}
+.lv{display:flex;align-items:center;gap:6px}
+.lv button{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:#fff;font:800 20px 'Baloo 2',sans-serif}
+.lv button[aria-pressed=true]{background:var(--ink);color:#fff}
+.dots{display:flex;gap:5px;align-items:center}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink)}
+.dots i.on{background:var(--teal)}
+h2{font:800 clamp(23px,5vw,30px)/1.15 'Baloo 2',sans-serif;margin:0;text-wrap:balance}
+.pic{display:flex;align-items:center;justify-content:center;gap:12px 18px;flex-wrap:wrap;min-height:120px;background:var(--soft);border-radius:18px;padding:16px}
+.pic:empty{display:none}
+.item{width:110px;height:110px}
+.tag{font:800 30px/1 'Baloo 2',sans-serif;background:#fff;border:3px solid var(--ink);border-radius:10px 28px 28px 10px;padding:10px 20px 6px 18px;white-space:nowrap;position:relative}
+.tag::before{content:"";position:absolute;right:10px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;border:3px solid var(--ink);background:var(--soft)}
+.tag{padding-right:36px}
+.paid{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:14px;color:var(--mute);gap:4px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{min-height:68px;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);font:800 clamp(21px,5vw,26px)/1.1 'Baloo 2',sans-serif;padding:8px;white-space:nowrap}
+.opt.good{background:var(--teal);color:#fff}
+.opt.bad{background:var(--red);color:#fff}
+.tisch{border:3px dashed var(--mute);border-radius:18px;min-height:104px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:repeating-linear-gradient(90deg,#f3dfae 0 18px,#efd7a0 18px 36px)}
+.tisch:empty::before{content:"Tippe unten auf Münzen und Scheine";color:var(--mute);font-weight:800;text-align:center}
+.pl{background:none;border:0;padding:2px;line-height:0;animation:pop .22s ease-out}
+@keyframes pop{from{transform:scale(.4) translateY(30px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pl{animation:none}.sheet{transition:none}}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;flex-wrap:wrap}
+.sum b{font:800 26px 'Baloo 2',sans-serif;white-space:nowrap}
+.link{background:none;border:0;color:var(--teal);font-weight:800;text-decoration:underline;min-height:44px;padding:0 4px}
+.tray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:#7a4b26;border-radius:18px;padding:10px;box-shadow:inset 0 4px 0 rgba(0,0,0,.25)}
+.tk{background:none;border:0;border-radius:14px;min-width:56px;min-height:56px;display:grid;place-items:center;padding:2px;line-height:0}
+.tk:hover{background:rgba(255,255,255,.14)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px}
+.btn{min-height:60px;border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);font:800 22px 'Baloo 2',sans-serif;background:#fff}
+.btn.go{background:var(--teal);color:#fff}
+.shade{position:fixed;inset:0;background:rgba(43,29,14,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+.shade.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;width:min(560px,100%);transform:translate(-50%,110%);transition:transform .25s ease-out;background:var(--card);border:3px solid var(--ink);border-bottom:0;border-radius:26px 26px 0 0;padding:20px 20px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.sheet.on{transform:translate(-50%,0)}
+.sheet h3{font:800 32px/1.05 'Baloo 2',sans-serif;margin:0;display:flex;align-items:center;gap:10px}
+.sheet h3 svg{width:46px;height:46px;flex:none}
+.sheet p{margin:0}
+.sheet .btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.note-s{font-size:14px;color:var(--mute);text-align:center;margin:0}
+@media(min-width:720px){.pic{min-height:160px}.item{width:140px;height:140px}.opts{grid-template-columns:repeat(4,minmax(0,1fr))}nav button{flex-direction:row;justify-content:center;gap:8px;font-size:17px}}
+@media(max-width:380px){nav button{font-size:12.5px}.app{gap:12px}}
+</style></head><body>
+<div class="awn" aria-hidden="true"></div>
+<div class="app">
+<header><h1>Euro Spiel</h1>
+<div class="stats" aria-label="Punkte"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z" fill="#ffc21a" stroke="#2b1d0e" stroke-width="1.6" stroke-linejoin="round"/></svg><b id="stars">0</b>
+<span class="bar" title="Bis zum nächsten Pokal"><i id="barI"></i></span>
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0zM7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 13v4M8 21h8l-1-4H9z" fill="#e0b53b" stroke="#2b1d0e" stroke-width="1.6" stroke-linejoin="round"/></svg><b id="cups">0</b></div>
+</header>
+<nav id="nav"></nav>
+<main class="card" id="card">
+<div class="top"><div class="lv">Stufe <span id="lv" style="display:flex;gap:6px"></span></div><div class="dots" id="dots" title="5 richtig hintereinander: nächste Stufe"></div></div>
+<h2 id="q"></h2>
+<div class="pic" id="pic"></div>
+<div id="ans"></div>
+</main>
+<p class="note-s">Zum Üben für die 4. Klasse. Deine Sterne werden auf diesem Gerät gespeichert.</p>
+</div>
+<div class="shade" id="shade"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sT"><h3 id="sT"></h3><p id="sX"></p><div class="btns" id="sB"></div></div>
+<script>
+{
+const COINS=[1,2,5,10,20,50,100,200],NOTES=[500,1000,2000,5000],ALL=[5000,2000,1000,500,200,100,50,20,10,5,2,1];
+const MM={1:16.25,2:18.75,5:21.25,10:19.75,20:22.25,50:24.25,100:23.25,200:25.75};
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const eur=c=>(c/100).toFixed(2).replace('.',',')+' €';
+const name=v=>v<100?v+' Cent':v/100+' Euro';
+const short=v=>v<100?v+' Cent':v%100?eur(v):v/100+' €';
+const total=a=>a.reduce((s,v)=>s+v,0);
+const fewest=t=>{const r=[];for(const v of ALL)while(t>=v){r.push(v);t-=v}return r};
+
+function coin(v,px){
+  const d=Math.round(MM[v]/25.75*px),cu=v<10,au=v>=10&&v<100;
+  const outer=cu?'#c8743f':v===200?'#cfd3d6':'#e0b53b',inner=v===100?'#cfd3d6':v===200?'#e0b53b':outer;
+  const edge=cu?'#7e4220':au?'#97721a':'#6f7479',big=v<100?v:v/100;
+  return `<svg viewBox="0 0 100 100" width="${d}" height="${d}" role="img" aria-label="${name(v)}"><circle cx="50" cy="54" r="46" fill="rgba(0,0,0,.2)"/><circle cx="50" cy="50" r="46" fill="${outer}" stroke="${edge}" stroke-width="3"/>${v>=100?`<circle cx="50" cy="50" r="32" fill="${inner}" stroke="${edge}" stroke-width="2"/>`:`<circle cx="50" cy="50" r="37" fill="none" stroke="${edge}" stroke-width="2" opacity=".45"/>`}<path d="M17 36A36 36 0 0 1 46 13" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".5"/><text x="50" y="${String(big).length>1?60:63}" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="${String(big).length>1?36:44}" fill="#2b1d0e">${big}</text><text x="50" y="78" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="11" fill="#2b1d0e">${v<100?'CENT':'EURO'}</text></svg>`;
+}
+const NC={500:['#a7b0a3','#5f6b5c'],1000:['#e56d6d','#9d3434'],2000:['#6b93e0','#2a5099'],5000:['#f2a24e','#a85a16']};
+function note(v,px){
+  const w=Math.round(px*(1+NOTES.indexOf(v)*.06)),h=Math.round(w*.55),[a,b]=NC[v];
+  return `<svg viewBox="0 0 160 88" width="${w}" height="${h}" role="img" aria-label="${name(v)}-Schein"><rect x="2" y="7" width="156" height="80" rx="7" fill="rgba(0,0,0,.2)"/><rect x="1.5" y="1.5" width="155" height="80" rx="7" fill="${a}" stroke="${b}" stroke-width="3"/><path d="M76 70V38a15 15 0 0 1 30 0v32" fill="none" stroke="${b}" stroke-width="6" opacity=".45"/><circle cx="128" cy="22" r="9" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 4" opacity=".8"/><text x="12" y="34" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="30" fill="#fff" stroke="${b}" stroke-width="1">${v/100}</text><text x="12" y="70" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#fff">EURO</text><text x="148" y="72" text-anchor="end" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="24" fill="#fff" opacity=".9">${v/100}</text></svg>`;
+}
+const money=(v,px)=>v>=500?note(v,px*1.75):coin(v,px);
+
+const I={
+Apfel:'<path d="M50 30c-10-8-34-6-34 20 0 24 16 40 26 40 4 0 6-2 8-2s4 2 8 2c10 0 26-16 26-40 0-26-24-28-34-20z" fill="#e5412d" stroke="#9d2a1c" stroke-width="3"/><path d="M50 30c0-8 2-14 6-18" stroke="#6b3d1a" stroke-width="4" fill="none"/><path d="M56 22c8-10 20-8 22-6-4 8-14 10-22 6z" fill="#3aa35a"/><path d="M28 46c2-8 8-12 14-12" stroke="#fff" stroke-width="5" opacity=".5" fill="none" stroke-linecap="round"/>',
+Semmel:'<ellipse cx="50" cy="58" rx="40" ry="34" fill="#e3a54e" stroke="#a8691f" stroke-width="3"/><path d="M50 56C46 42 40 32 30 27M50 56C60 46 70 42 84 46M50 56C62 64 66 76 64 90M50 56C40 66 30 72 16 68M50 56C44 50 32 46 12 50" stroke="#a8691f" stroke-width="3" fill="none"/><path d="M24 40c6-8 14-12 24-13" stroke="#fff" stroke-width="5" opacity=".45" fill="none" stroke-linecap="round"/>',
+Banane:'<path d="M16 28c6 36 36 54 70 40 5-2 4-8-1-7-28 6-48-10-58-35-2-5-11-4-11 2z" fill="#f6d33c" stroke="#a8861a" stroke-width="3"/><path d="M10 22l9 8" stroke="#6b4a1a" stroke-width="6" stroke-linecap="round"/><path d="M28 40c8 14 20 22 38 24" stroke="#d8b324" stroke-width="3" fill="none"/>',
+Bleistift:'<g transform="rotate(-35 50 50)"><rect x="16" y="41" width="56" height="18" fill="#f2b632" stroke="#2b1d0e" stroke-width="2.5"/><rect x="17" y="42" width="54" height="5" fill="#ffd45e"/><rect x="4" y="41" width="12" height="18" rx="3" fill="#e98aa0" stroke="#2b1d0e" stroke-width="2.5"/><rect x="16" y="41" width="7" height="18" fill="#c9cdd1" stroke="#2b1d0e" stroke-width="2.5"/><path d="M72 41l20 9-20 9z" fill="#f3d6ad" stroke="#2b1d0e" stroke-width="2.5" stroke-linejoin="round"/><path d="M85 47l7 3-7 3z" fill="#2b1d0e"/></g>',
+Eis:'<path d="M34 50l16 44 16-44z" fill="#d99a4e" stroke="#a8692a" stroke-width="3" stroke-linejoin="round"/><path d="M37 58h26M41 70h18" stroke="#a8692a" stroke-width="2"/><circle cx="39" cy="42" r="14" fill="#f49ac1" stroke="#c4618c" stroke-width="2.5"/><circle cx="61" cy="42" r="14" fill="#fff4d6" stroke="#d6c08a" stroke-width="2.5"/><circle cx="50" cy="27" r="14" fill="#8b5a3c" stroke="#5e3a24" stroke-width="2.5"/><circle cx="53" cy="11" r="5" fill="#e5412d"/>',
+Milch:'<path d="M30 30l10-16h20l10 16v62H30z" fill="#fff" stroke="#2b1d0e" stroke-width="3" stroke-linejoin="round"/><path d="M30 30h40M40 14l-2-6h24l-2 6" stroke="#2b1d0e" stroke-width="3" fill="none"/><rect x="31.5" y="50" width="37" height="24" fill="#3d7dd8"/><text x="50" y="67" text-anchor="middle" font-family="Nunito,sans-serif" font-size="11" fill="#fff" font-weight="800">MILCH</text>',
+Heft:'<rect x="24" y="12" width="56" height="78" rx="5" fill="#13897d" stroke="#0b5a52" stroke-width="3"/><path d="M27 12v78" stroke="#0b5a52" stroke-width="6"/><rect x="36" y="26" width="36" height="18" rx="3" fill="#fff"/><path d="M40 32h28M40 38h18" stroke="#9aa6a3" stroke-width="2.5"/>',
+Ball:'<circle cx="50" cy="52" r="40" fill="#3d7dd8" stroke="#2b1d0e" stroke-width="3"/><path d="M50 12a40 40 0 0 1 0 80a18 40 0 0 1 0-80z" fill="#ffd95a"/><path d="M50 12a18 40 0 0 1 0 80a18 40 0 0 1 0-80z" fill="#e5412d"/><circle cx="50" cy="52" r="40" fill="none" stroke="#2b1d0e" stroke-width="3"/><path d="M24 36c4-8 10-14 18-17" stroke="#fff" stroke-width="5" opacity=".6" fill="none" stroke-linecap="round"/>',
+Buch:'<path d="M8 28c14-6 30-6 42 2 12-8 28-8 42-2v64c-14-6-30-6-42 2-12-8-28-8-42-2z" fill="#e5412d" stroke="#2b1d0e" stroke-width="3" stroke-linejoin="round"/><path d="M14 24c13-6 26-5 36 3v60c-10-8-23-9-36-3zM86 24c-13-6-26-5-36 3v60c10-8 23-9 36-3z" fill="#fff" stroke="#2b1d0e" stroke-width="3" stroke-linejoin="round"/><path d="M21 38c8-3 15-3 22 0M21 48c8-3 15-3 22 0M21 58c8-3 15-3 22 0M57 38c7-3 14-3 22 0M57 48c7-3 14-3 22 0" stroke="#9aa6a3" stroke-width="2.5" fill="none"/>'};
+const ITEMS=[['Apfel','Der',[1]],['Semmel','Die',[1]],['Banane','Die',[1]],['Bleistift','Der',[1,2]],['Eis','Das',[1,2]],['Milch','Die',[2]],['Heft','Das',[2,3]],['Ball','Der',[2,3]],['Buch','Das',[3]]];
+const itemSvg=n=>`<svg class="item" viewBox="0 0 100 100" role="img" aria-label="${n}">${I[n]}</svg>`;
+const tag=c=>`<span class="tag">${eur(c)}</span>`;
+
+function opts(ok,cands,fmt){
+  const seen=new Set([fmt(ok)]),out=[fmt(ok)];
+  for(const c of shuffle(cands.slice())){const f=typeof c==='string'?c:(c>0?fmt(c):null);if(f&&!seen.has(f)&&out.length<4){seen.add(f);out.push(f)}}
+  while(out.length<4){const f=fmt(Math.max(1,ok+rnd(-9,9)*10));if(!seen.has(f)){seen.add(f);out.push(f)}}
+  return shuffle(out);
+}
+function steps(p,pay){
+  const st=[];let x=p;
+  if(x%100){const n=Math.ceil(x/100)*100;st.push(`${eur(x)} + ${short(n-x)} = ${eur(n)}`);x=n}
+  if(pay-x>=1000&&x%1000){const n=Math.ceil(x/1000)*1000;st.push(`${eur(x)} + ${short(n-x)} = ${eur(n)}`);x=n}
+  if(x<pay)st.push(`${eur(x)} + ${short(pay-x)} = ${eur(pay)}`);
+  return st;
+}
+const GEN={
+erkennen(l){
+  if(l===1||Math.random()<.4){
+    const pool=l===1?COINS:COINS.concat(NOTES),v=pick(pool),isN=v>=500;
+    return {kind:'choice',text:isN?'Welcher Schein ist das?':'Welche Münze ist das?',pic:money(v,130),
+      opts:opts(v,shuffle(pool.filter(x=>x!==v&&(x>=500)===isN)).concat(pool),name),ok:name(v),
+      hint:isN?`Das ist ein ${name(v)}-Schein. Je mehr er wert ist, desto größer ist er.`:v<10?`Die kleinen kupferroten Münzen sind 1, 2 und 5 Cent. Das ist ${name(v)}.`:v<100?`Die goldenen Münzen sind 10, 20 und 50 Cent. Das ist ${name(v)}.`:`Münzen mit zwei Farben sind 1 Euro und 2 Euro. Das ist ${name(v)}.`};
+  }
+  const pool=l===2?COINS:COINS.concat([500,1000]),vs=Array.from({length:l===2?rnd(2,4):rnd(3,6)},()=>pick(pool)).sort((a,b)=>b-a),s=total(vs);
+  return {kind:'choice',text:'Wie viel Geld ist das zusammen?',pic:vs.map(v=>money(v,70)).join(''),
+    opts:opts(s,[s+10,s-10,s+100,s-100,s+5,s-1,s+50,s-50,s+1000],eur),ok:eur(s),
+    hint:`Zähle vom größten zum kleinsten: ${vs.map(short).join(' + ')} = ${eur(s)}`};
+},
+legen(l){
+  const t=l===1?rnd(2,40)*5:l===2?rnd(100,1000):rnd(1000,5000);
+  return {kind:'lay',text:`Lege genau ${eur(t)} auf den Tisch.`,pic:tag(t),target:t,
+    hint:`So geht es mit wenig Geldstücken: ${fewest(t).map(short).join(' + ')}`};
+},
+wechsel(l){
+  const [n,a]=pick(ITEMS.filter(i=>i[2].includes(l)));
+  let p,pay;
+  if(l===1){p=rnd(5,48)*10;pay=500}else if(l===2){p=rnd(100,990);pay=pick([1000,2000])}else{p=rnd(500,1990);pay=pick([2000,5000])}
+  const c=pay-p;
+  return {kind:'lay',text:`${a} ${n} kostet ${eur(p)}. Du zahlst mit ${short(pay)}. Wie viel Rückgeld bekommst du? Lege es auf den Tisch.`,
+    pic:`${itemSvg(n)}${tag(p)}<span class="paid">${note(pay,110)}bezahlt</span>`,target:c,
+    hint:`Rechne vom Preis nach oben: ${steps(p,pay).join(', ')}. Das Rückgeld ist ${eur(c)}.`};
+},
+umrechnen(l){
+  const t=pick(l===1?['c2e','e2c']:['c2e','e2c','mix']);
+  let c=l===1?rnd(2,99)*10:l===2?rnd(101,999):rnd(1001,9999);
+  if(l>1&&Math.random()<.45)c=rnd(1,l===2?9:99)*100+rnd(1,9);
+  const e=Math.floor(c/100),r=c%100,sw=e*100+(r%10)*10+Math.floor(r/10),glue=Number(`${e}${r}`);
+  const why=`1 Euro sind 100 Cent. ${c} Cent sind ${e} Euro und ${r} Cent, also ${eur(c)}.${r<10?` Nach dem Komma stehen immer zwei Ziffern: ${r} Cent schreibt man ,0${r}.`:''}`;
+  if(t==='c2e')return {kind:'choice',text:`${c} Cent sind wie viel Euro?`,pic:'',opts:opts(c,[c*10,Math.floor(c/10),sw,`${c},00 €`],eur),ok:eur(c),hint:why};
+  if(t==='e2c'){const f=x=>x+' Cent';return {kind:'choice',text:`${eur(c)} sind wie viel Cent?`,pic:'',opts:opts(c,[sw,glue,c*10,c+100,c-100].map(x=>x>0?f(x):null).filter(Boolean),f),ok:f(c),hint:why}}
+  return {kind:'choice',text:`${e} Euro und ${r} Cent. Wie schreibt man das?`,pic:'',opts:opts(c,[sw,r<10?e*100+r*10:c+10,glue>c?glue:c+1,`${e},${r} €`],eur),ok:eur(c),hint:why};
+}};
+const MODES=[['erkennen','Erkennen','<circle cx="12" cy="12" r="9" fill="#e0b53b" stroke="#2b1d0e" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="#cfd3d6" stroke="#2b1d0e" stroke-width="1.5"/>'],
+['legen','Legen','<rect x="3" y="14" width="18" height="6" rx="2" fill="#c8743f" stroke="#2b1d0e" stroke-width="2"/><rect x="5" y="8" width="14" height="6" rx="2" fill="#e0b53b" stroke="#2b1d0e" stroke-width="2"/><rect x="7" y="2" width="10" height="6" rx="2" fill="#cfd3d6" stroke="#2b1d0e" stroke-width="2"/>'],
+['wechsel','Rückgeld','<path d="M4 7h14l-3-3M20 17H6l3 3" fill="none" stroke="#2b1d0e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="#e5412d"/>'],
+['umrechnen','Umrechnen','<text x="12" y="17" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="15" fill="#2b1d0e">€</text><path d="M3 21h18" stroke="#13897d" stroke-width="2.5"/>']];
+const RIGHT=['Super!','Richtig!','Bravo!','Spitze!','Toll gemacht!','Genau!'];
+
+let S={stars:0,mode:'erkennen',lv:{erkennen:1,legen:1,wechsel:1,umrechnen:1},streak:0,showSum:false},Q=null,placed=[],tries=0,busy=false;
+const KEY='euroSpiel1';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(d){let x=d&&d.stars!=null?d:null;if(!x){try{x=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}if(x)S={...S,...x,lv:{...S.lv,...(x.lv||{})}}}
+
+function head(){
+  $('#stars').textContent=S.stars;$('#cups').textContent=Math.floor(S.stars/20);$('#barI').style.width=(S.stars%20)*5+'%';
+  $('#nav').innerHTML=MODES.map(([k,t,ic])=>`<button data-m="${k}" aria-pressed="${S.mode===k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${t}</button>`).join('');
+  $('#lv').innerHTML=[1,2,3].map(n=>`<button data-l="${n}" aria-pressed="${S.lv[S.mode]===n}" aria-label="Stufe ${n}">${n}</button>`).join('');
+  $('#dots').innerHTML=Array.from({length:5},(_,i)=>`<i class="${i<S.streak?'on':''}"></i>`).join('');
+}
+function newQ(){Q=GEN[S.mode](S.lv[S.mode]);placed=[];tries=0;busy=false;head();draw()}
+function draw(){
+  $('#q').textContent=Q.text;$('#pic').innerHTML=Q.pic;
+  if(Q.kind==='choice'){$('#ans').innerHTML=`<div class="opts">${Q.opts.map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join('')}</div>`;return}
+  const tray=ALL.slice().reverse().filter(v=>v<=Math.max(2000,Q.target));
+  $('#ans').innerHTML=`<div class="tisch" id="tisch" aria-label="Ladentisch"></div>
+  <div class="sum"><span>Auf dem Tisch: <b id="sum"></b></span><button class="link" id="tog"></button></div>
+  <div class="tray" aria-label="Geld zum Antippen">${tray.map(v=>`<button class="tk" data-v="${v}" aria-label="${name(v)} dazulegen">${money(v,52)}</button>`).join('')}</div>
+  <div class="row"><button class="btn" id="clr">Leeren</button><button class="btn go" id="chk">Fertig!</button></div>`;
+  table();
+}
+function table(){
+  $('#tisch').innerHTML=placed.map((v,i)=>`<button class="pl" data-i="${i}" aria-label="${name(v)} wegnehmen">${money(v,44)}</button>`).join('');
+  $('#sum').textContent=S.showSum?eur(total(placed)):'? €';$('#tog').textContent=S.showSum?'Summe verstecken':'Summe zeigen';
+}
+const starSvg='<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z" fill="#ffc21a" stroke="#2b1d0e" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const hmmSvg='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd95a" stroke="#2b1d0e" stroke-width="1.6"/><circle cx="8.5" cy="10" r="1.3" fill="#2b1d0e"/><circle cx="15.5" cy="10" r="1.3" fill="#2b1d0e"/><path d="M8 16h8" stroke="#2b1d0e" stroke-width="1.6" stroke-linecap="round"/></svg>';
+function sheet(icon,title,text,btns){
+  $('#sT').innerHTML=icon+title;$('#sX').textContent=text;
+  $('#sB').innerHTML=btns.map(([t,a,go])=>`<button class="btn${go?' go':''}" data-a="${a}">${t}</button>`).join('');
+  $('#shade').classList.add('on');$('#sheet').classList.add('on');setTimeout(()=>$('#sB button:last-child').focus(),60);
+}
+function close(){$('#shade').classList.remove('on');$('#sheet').classList.remove('on')}
+function win(bonus){
+  const before=Math.floor(S.stars/20),add=1+(bonus?1:0);S.stars+=add;S.streak++;
+  let extra=bonus?'Mit den wenigsten Münzen und Scheinen! Bonus-Stern. ':'';
+  if(S.streak>=5){S.streak=0;if(S.lv[S.mode]<3){S.lv[S.mode]++;extra+=`5 richtig hintereinander: Weiter mit Stufe ${S.lv[S.mode]}! `}else extra+='5 richtig hintereinander! '}
+  if(Math.floor(S.stars/20)>before)extra+='Du hast 20 Sterne gesammelt und einen neuen Pokal gewonnen! ';
+  save();head();sheet(starSvg,pick(RIGHT),`+${add} ${add>1?'Sterne':'Stern'}. ${extra}`,[['Weiter','next',1]]);
+}
+function lose(msg,retry){
+  S.streak=0;save();head();
+  sheet(hmmSvg,retry?'Fast!':'Nicht ganz',msg,retry?[['Lösung zeigen','show'],['Nochmal','retry',1]]:[['Weiter','next',1]]);
+}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.m){S.mode=b.dataset.m;S.streak=0;save();newQ();return}
+  if(b.dataset.l){S.lv[S.mode]=+b.dataset.l;S.streak=0;save();newQ();return}
+  if(b.dataset.a){const a=b.dataset.a;close();if(a==='next')newQ();else if(a==='show'){S.streak=0;sheet(hmmSvg,'So geht es',Q.hint,[['Weiter','next',1]])}return}
+  if(busy)return;
+  if(b.dataset.o!=null){
+    busy=true;const ok=b.dataset.o===Q.ok;
+    document.querySelectorAll('.opt').forEach(o=>{if(o.dataset.o===Q.ok)o.classList.add('good')});
+    if(ok)win(false);else{b.classList.add('bad');lose(`Richtig ist ${Q.ok}. ${Q.hint}`,false)}
+    return;
+  }
+  if(b.dataset.v){if(placed.length<40){placed.push(+b.dataset.v);table()}return}
+  if(b.dataset.i!=null){placed.splice(+b.dataset.i,1);table();return}
+  if(b.id==='tog'){S.showSum=!S.showSum;save();table();return}
+  if(b.id==='clr'){placed=[];table();return}
+  if(b.id==='chk'){
+    const s=total(placed),d=Q.target-s;
+    if(!placed.length)return;
+    if(d===0){busy=true;win(placed.length===fewest(Q.target).length);return}
+    tries++;
+    const msg=`Auf dem Tisch liegen ${eur(s)}. ${d>0?`Es fehlen noch ${short(d)}.`:`Das sind ${short(-d)} zu viel.`}`;
+    if(tries>=2){busy=true;lose(`${msg} ${Q.hint}`,false)}else lose(msg,true);
+  }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classList.contains('on')){const r=$('#sB [data-a="retry"]');close();if(!r)newQ()}});
+window.claude?.hot?.snapshot?.(()=>S);
+const start=d=>{load(d);newQ()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body></html>
